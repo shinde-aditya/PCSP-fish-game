@@ -1,0 +1,23 @@
+/* Shared look: ocean background, bubbles, buttons, page transitions */
+:root{--deep:#04213f;--sea:#0a5c8a;--teal:#12c2b3;--coral:#ff6b5b;--sun:#ffd23f;--foam:#e9fbff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--foam);
+ background:radial-gradient(120% 90% at 50% 0%,#12a4c9 0%,var(--sea) 40%,var(--deep) 100%);
+ background-attachment:fixed;overflow-x:hidden;animation:pageIn .7s ease both}
+body.leaving{animation:pageOut .45s ease forwards}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pageOut{to{opacity:0;transform:translateY(-24px) scale(1.02)}}
+#bubbles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.5);
+ background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.55),rgba(255,255,255,.05));animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(var(--dx,20px))}}
+main{position:relative;z-index:1}
+.btn{font:inherit;font-weight:600;font-size:1.15rem;border:0;border-radius:999px;padding:.8rem 1.8rem;cursor:pointer;
+ color:#3a1200;background:linear-gradient(180deg,#ffe36b,var(--sun));box-shadow:0 6px 0 #c99a00,0 12px 24px rgba(0,0,0,.3);
+ transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c99a00}
+.btn.ghost{background:rgba(255,255,255,.15);color:#fff;box-shadow:none;border:2px solid rgba(255,255,255,.4)}
+.btn:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}

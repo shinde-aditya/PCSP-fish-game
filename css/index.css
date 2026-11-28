@@ -1,0 +1,8 @@
+.welcome{min-height:100vh;display:grid;place-content:center;gap:1.4rem;text-align:center;padding:1.5rem}
+.welcome .logo{font-size:5rem;animation:swim 3s ease-in-out infinite}
+@keyframes swim{50%{transform:translateX(18px) rotate(6deg)}}
+h1{font-size:clamp(2rem,8vw,3.4rem);line-height:1.05}
+.sub{opacity:.85;max-width:22rem;margin:auto}
+input{font:inherit;font-size:1.3rem;padding:.9rem 1.2rem;border-radius:999px;border:3px solid transparent;text-align:center;width:min(20rem,86vw);color:var(--deep)}
+input:focus{border-color:var(--sun);outline:0}
+#err{color:#ffd0c9;min-height:1.4rem}

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Draw your fish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/draw.css"></head>
+<body><div id="bubbles"></div><canvas id="confetti"></canvas>
+<main class="draw">
+<p class="hint" id="hello"></p><h2 id="title"></h2>
+<div class="canvas-wrap">
+<svg id="fish" viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg">
+ <defs><clipPath id="bodyClip"><path d="M60 200 Q120 90 280 90 Q430 90 480 200 Q430 310 280 310 Q120 310 60 200Z"/></clipPath></defs>
+ <g stroke="#04213f" stroke-width="5" stroke-linejoin="round" fill="#ffffff">
+  <path class="paint" fill="#ffffff" d="M470 200 L585 115 Q555 200 585 285Z"/>
+  <path class="paint" fill="#ffffff" d="M240 100 Q320 15 410 110Z"/>
+  <path class="paint" fill="#ffffff" d="M270 300 Q330 375 395 290Z"/>
+  <path class="paint" id="body" fill="#ffffff" d="M60 200 Q120 90 280 90 Q430 90 480 200 Q430 310 280 310 Q120 310 60 200Z"/>
+ </g>
+ <g id="shapes" clip-path="url(#bodyClip)"></g>
+ <path d="M60 200 Q120 90 280 90 Q430 90 480 200 Q430 310 280 310 Q120 310 60 200Z" fill="none" stroke="#04213f" stroke-width="5" pointer-events="none"/>
+ <g pointer-events="none"><circle cx="140" cy="165" r="15" fill="#fff" stroke="#04213f" stroke-width="3"/><circle cx="136" cy="165" r="7" fill="#04213f"/>
+ <path d="M85 215 Q110 235 135 215" fill="none" stroke="#04213f" stroke-width="4" stroke-linecap="round"/></g>
+</svg></div>
+
+<section class="step" data-step="1">
+ <p class="hint">Pick a shape, then tap inside the fish.</p>
+ <div class="palette" id="shapePalette"></div>
+ <div class="row"><label>Size <input type="range" id="size" min="0.8" max="2.4" step="0.2" value="1.4" style="width:140px"></label></div>
+ <div class="row" style="margin-top:.8rem"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="clear">Clear</button><button class="btn" id="next">Next: colours</button></div>
+</section>
+<section class="step" data-step="2">
+ <p class="hint">Pick a colour, then tap any shape, the body, tail or fins.</p>
+ <div class="palette" id="colorPalette"></div>
+ <div class="row"><button class="btn ghost" id="back">Back to shapes</button><button class="btn" id="submit">Send to big screen</button></div>
+</section>
+</main>
+<div class="done" id="done"><div style="font-size:5rem">🎉</div><h2>Look at the big screen!</h2><p>Your fish is swimming over now.</p><button class="btn" id="again">Draw another fish</button></div>
+<script type="module" src="js/draw.js"></script></body></html>

@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Big Screen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/common.css"><link rel="stylesheet" href="css/screen.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>
+<body><div id="bubbles"></div><canvas id="confetti"></canvas>
+<main class="stage">
+ <div class="idle" id="idle"><h1>Draw your own fish!</h1><p>Scan the code with your phone</p><div id="qr"></div><p>Your fish will appear here</p></div>
+ <div class="show" id="show"><div class="rays"></div>
+  <div class="timer"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" cx="50" cy="50" r="45"/></svg><b id="sec">10</b></div>
+  <img class="art" id="art" alt="Visitor's fish drawing"><div class="who" id="who"></div></div>
+</main><script type="module" src="js/screen.js"></script></body></html>

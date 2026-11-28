@@ -1,0 +1,29 @@
+body{overflow:hidden}
+.stage{position:fixed;inset:0;z-index:1}
+.idle{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:1.2rem;transition:opacity .8s}
+.idle.hidden{opacity:0}
+.idle h1{font-size:clamp(3rem,6vw,6rem)}
+.idle p{font-size:clamp(1.3rem,2.4vw,2.4rem)}
+#qr{background:#fff;padding:16px;border-radius:24px;margin:auto;width:fit-content;box-shadow:0 0 60px rgba(255,255,255,.4);animation:glow 2.5s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 90px rgba(255,210,63,.8)}}
+.swimmer{position:absolute;font-size:4rem;animation:cross linear infinite;opacity:.8}
+@keyframes cross{from{transform:translateX(-15vw)}to{transform:translateX(115vw)}}
+.show{position:absolute;inset:0;display:none;place-content:center;justify-items:center;gap:1.5rem;overflow:hidden;
+ background:radial-gradient(circle,rgba(18,164,201,.35),rgba(4,33,63,.92));text-align:center}
+.show.on{display:grid;animation:fadeIn .6s}
+@keyframes fadeIn{from{opacity:0}}
+.rays{position:absolute;inset:-50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 10deg,transparent 10deg 20deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art{position:relative;width:min(70vw,110vh);filter:drop-shadow(0 30px 50px rgba(0,0,0,.5));animation:reveal 1.2s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes reveal{from{transform:scale(.1) rotate(-25deg);opacity:0}}
+.art.out{animation:leave .8s ease-in forwards}
+@keyframes leave{to{transform:translateY(-120%) scale(.6);opacity:0}}
+.who{position:relative;font-size:clamp(2rem,4vw,4rem);font-weight:700;animation:pageIn 1s .6s both}
+.timer{position:absolute;top:2rem;right:2rem;width:90px;height:90px}
+.timer svg{width:100%;height:100%}
+.timer circle{fill:none;stroke-width:10}
+.timer .bg{stroke:rgba(255,255,255,.25)}
+.timer .fg{stroke:var(--sun);stroke-linecap:round;stroke-dasharray:283;stroke-dashoffset:0;transform:rotate(-90deg);transform-origin:50% 50%;animation:count 10s linear forwards}
+@keyframes count{to{stroke-dashoffset:283}}
+.timer b{position:absolute;inset:0;display:grid;place-content:center;font-size:2rem}
+#confetti{position:fixed;inset:0;z-index:6;pointer-events:none}

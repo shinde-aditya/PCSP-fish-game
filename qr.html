@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Print QR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/common.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>main{min-height:100vh;display:grid;place-content:center;text-align:center;gap:1rem}#qr{background:#fff;padding:20px;border-radius:24px;margin:auto;width:fit-content}</style></head>
+<body><main><h1>Scan to draw a fish 🐠</h1><div id="qr"></div><p id="url"></p><button class="btn" onclick="print()">Print this page</button></main>
+<script>const u=new URL('index.html',location.href).href;new QRCode(document.getElementById('qr'),{text:u,width:320,height:320});document.getElementById('url').textContent=u;</script></body></html>
